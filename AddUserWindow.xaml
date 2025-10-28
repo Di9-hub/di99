@@ -1,0 +1,60 @@
+﻿<Window x:Class="ivashchenko.AddUserWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:ivashchenko"
+        mc:Ignorable="d"
+        Title="Добавление пользователя" MinHeight="300" MinWidth="450" SizeToContent="WidthAndHeight"
+        WindowStartupLocation="CenterOwner">
+
+    <Window.Background>
+        <LinearGradientBrush>
+            <GradientStop Color="#87CEFA" Offset="0.0"/>
+            <GradientStop Color="#1E90FF" Offset="1.1"/>
+        </LinearGradientBrush>
+    </Window.Background>
+
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <Label Content="Имя" Grid.Row="0" />
+        <TextBox x:Name="FName_user" Grid.Row="0" Margin="116,0,0,5" Background="LightGoldenrodYellow"/>
+
+        <Label Content="Фамилия" Grid.Row="1"/>
+        <TextBox x:Name="LName_user" Grid.Row="1" Margin="116,0,0,5" Background="LightGoldenrodYellow"/>
+
+        <Label Content="Имя пользователя" Grid.Row="2"/>
+        <TextBox x:Name="Username" Grid.Row="2" Margin="116,0,0,5" Background="LightGoldenrodYellow"/>
+
+        <Label Content="Пароль" Grid.Row="3"/>
+        <PasswordBox x:Name="Password" Grid.Row="3" Margin="116,0,0,5" Background="LightGoldenrodYellow"/>
+
+        <Label Content="Роль" Grid.Row="4"/>
+        <ComboBox x:Name="RoleComboBox" Grid.Row="4" Margin="116,0,0,5" Background="LightGoldenrodYellow">
+            <ComboBoxItem Content="Admin" Background="LightGoldenrodYellow"/>
+            <ComboBoxItem Content="Manager" Background="LightGoldenrodYellow"/>
+            <ComboBoxItem Content="Cleaning_staff" Background="LightGoldenrodYellow"/>
+        </ComboBox>
+
+        
+        <Button Content="Добавить" 
+                Grid.Row="5" 
+                HorizontalAlignment="Center" 
+                Width="160" 
+                Height="30" 
+                Cursor="Hand" 
+                Margin="0,20,0,0" 
+                Background="LightCyan"
+                FontWeight="Bold"
+                Click="AddUserButton_Click"/>
+    </Grid>
+</Window>
