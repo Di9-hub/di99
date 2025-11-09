@@ -65,8 +65,8 @@ namespace ivashchenko
                     
                     if (user.password == password)
                     {
-                        user.Last_login = DateTime.Now;
-                        user.Faild_login = false;
+                        user.LastLoginDate = DateTime.Now;
+                        user.FailedLoginAttempts = 0;
                         await context.SaveChangesAsync();
                         MessageBox.Show("Вы успешно авторизовались", "Ура!", MessageBoxButton.OK, MessageBoxImage.Information);
 
@@ -75,10 +75,20 @@ namespace ivashchenko
                     }
                     else
                     {
-                        user.Faild_login = true;
+                        user.FailedLoginAttempts++;
+                        if (user.FailedLoginAttempts == 5)
+                        {
+                            user.IsLocked = true;
+                            MessageBox.Show($"Вы заблокированы. Обратитесь к администратору.", "Ошибка", MessageBoxButton.OK, MessageBoxImage.Error);
+                        }
+                        else
+                        {
+                            int attemptsLeft = 3 - (user.FailedLoginAttempts ?? 0);
+                            MessageBox.Show($"Неправильный пароль. Осталось попыток {attemptsLeft}", "Ошибка", MessageBoxButton.OK, MessageBoxImage.Error);
+                        }
                         await context.SaveChangesAsync();
-                        MessageBox.Show("Неверный пароль", "Ошибка", MessageBoxButton.OK, MessageBoxImage.Error);
                     }
+                
                 }
             }
             catch (Exception ex)

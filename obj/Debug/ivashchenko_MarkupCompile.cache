@@ -4,16 +4,16 @@
 winexe
 C#
 .cs
-C:\Users\Ivashchenko.D.A\Desktop\ivashchenko\obj\Debug\
+D:\Program Files (x86)\gitproj\di99\obj\Debug\
 ivashchenko
 none
 false
 DEBUG;TRACE
-C:\Users\Ivashchenko.D.A\Desktop\ivashchenko\App.xaml
+D:\Program Files (x86)\gitproj\di99\App.xaml
 10577251277
 2-1957146511
 23-492918735
-18-598124415
+18-1039997645
 AddUserWindow.xaml;AdminWindow.xaml;ChangePasswordWindow.xaml;CleaningScheduleWindow.xaml;HotelManagementSystemWindow.xaml;MainWindow.xaml;PageBooking.xaml;PageCleaning.xaml;PageGuests.xaml;PageRoom.xaml;
 
 False

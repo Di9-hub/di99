@@ -23,5 +23,10 @@ namespace ivashchenko
         {
             InitializeComponent();
         }
+
+        private void GuestsFrame_Navigated(object sender, System.Windows.Navigation.NavigationEventArgs e)
+        {
+
+        }
     }
 }
